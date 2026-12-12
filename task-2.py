@@ -1,5 +1,5 @@
 from scapy.all import rdpcap
-from scapy.layers.dot11 import Dot11, Dot11Encrypted, Dot11CCMP
+from scapy.layers.dot11 import Dot11, Dot11CCMP
 from scapy.layers.eap import EAPOL, EAPOL_KEY
 
 pcap = rdpcap("capture-5.pcap")
@@ -52,7 +52,29 @@ for idx, pkt in enumerate(pcap):
             else:
                 frames_by_pn[pn].append((idx, ciphertext))
                 
+pn_collisions = {}    
+
+def get_form_dimension():
+    with open("expense-form.txt", "rb") as f:
+        content = f.read()
+        return len(content)   
+
+form_dim = get_form_dimension()         
+                
 for pn in frames_by_pn:
     if len(frames_by_pn[pn]) > 1:
-        print("\n")
-        print(pn, frames_by_pn[pn][0][0], len(frames_by_pn[pn][0][1]), frames_by_pn[pn][1][0], len(frames_by_pn[pn][1][1]))
+        pn_collisions[pn] = frames_by_pn[pn]     
+
+def get_pn_collision_with_form():
+    
+    for pn in pn_collisions:
+        if len(pn_collisions[pn][0][1]) <= 60 or len(pn_collisions[pn][1][1]) <= 60:
+            continue
+        
+        if len(pn_collisions[pn][0][1]) < form_dim + 48:
+            continue
+        
+        return pn_collisions[pn][0][0], pn_collisions[pn][0][1], pn_collisions[pn][1][0], pn_collisions[pn][1][1]
+    
+idx_form, ct_form, idx_login, ct_login = get_pn_collision_with_form()
+print(idx_form, ct_form, "\n\n", idx_login, ct_login)

@@ -77,4 +77,40 @@ def get_pn_collision_with_form():
         return pn_collisions[pn][0][0], pn_collisions[pn][0][1], pn_collisions[pn][1][0], pn_collisions[pn][1][1]
     
 idx_form, ct_form, idx_login, ct_login = get_pn_collision_with_form()
-print(idx_form, ct_form, "\n\n", idx_login, ct_login)
+
+min_len = min(len(ct_form), len(ct_login))
+
+trunc_ct_form = ct_form[:min_len]
+trunc_ct_login = ct_login[:min_len]
+
+def xor_bytes(b1, b2):
+    return bytes(x ^ y for x, y in zip(b1, b2))
+    
+xor_c1_c2_bytes = xor_bytes(trunc_ct_form, trunc_ct_login)
+
+def get_p1_crib():
+    with open("expense-form.txt", "rb") as f:
+        content = f.read()
+        return content[:60]
+
+p1 = get_p1_crib()
+
+
+def find_password(xor_c1_c2_bytes, p1):
+    with open("expense-form.txt", "rb") as f:
+        full_form = f.read()
+
+    for offset in range(48, len(xor_c1_c2_bytes) - len(p1) + 1):
+        window = xor_c1_c2_bytes[offset : offset + len(p1)]
+        candidate = xor_bytes(window, p1)
+
+        printable = sum(1 for b in candidate if 32 <= b <= 126 or b in (10, 13))
+        if printable / len(candidate) > 0.85:
+            tail_len = len(xor_c1_c2_bytes) - offset
+            decrypted_tail = xor_bytes(xor_c1_c2_bytes[offset:], full_form[:tail_len])
+            print(f"Match at offset {offset}:\n")
+            print(decrypted_tail.decode("utf-8", errors="replace"))
+            return decrypted_tail
+
+
+find_password(xor_c1_c2_bytes, p1)

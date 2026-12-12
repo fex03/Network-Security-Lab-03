@@ -24,7 +24,10 @@ for idx, pkt in enumerate(pcap):
         print(pkt.show())
             
             
-for addr in message_3:
-    if len(message_3[addr]) > 1:
-        target_mac = addr
-        print(target_mac, message_3[addr])
+def find_target_mac():            
+    for addr in message_3:
+        if len(message_3[addr]) > 1:
+            return addr
+
+target_mac = find_target_mac()
+print(target_mac, message_3[target_mac])

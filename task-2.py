@@ -21,7 +21,7 @@ for idx, pkt in enumerate(pcap):
                 else:
                     message_3[pkt[Dot11].addr1].append(idx)
                 
-        print(pkt.show())
+        print(pkt.summary())
             
             
 def find_target_mac():            
@@ -31,3 +31,19 @@ def find_target_mac():
 
 target_mac = find_target_mac()
 print(target_mac, message_3[target_mac])
+
+target_pkts_idx = []
+
+for idx, pkt in enumerate(pcap):
+    if not (pkt.haslayer(Dot11) and pkt.haslayer(Dot11CCMP)):
+        continue
+    
+    dot11 = pkt[Dot11]
+    
+    if dot11.type == 2 and bool(dot11.FCfield.protected):
+        
+        # Lab's Beware: not every pair of frames with the same PN is useful.
+        if dot11.addr2 == target_mac and not bool(dot11.FCfield.retry):
+            target_pkts_idx.append(idx)
+            
+print(target_pkts_idx)

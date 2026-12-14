@@ -5,6 +5,7 @@ from scapy.layers.eap import EAPOL_KEY
 
 
 def xor_bytes(b1: bytes, b2: bytes) -> bytes:
+    """XOR two equal-length byte sequences byte-by-byte and return the resulting bytes object."""
     return bytes(x ^ y for x, y in zip(b1, b2))
 
 

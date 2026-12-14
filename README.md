@@ -2,6 +2,7 @@
 Third lab of the M.Sc Network Security course on Wi-Fi Security.
 
 # TASK 1: Crack the office Wi-Fi (`hashcat` & `tshark`)
+WPA2 security: offline passphrase cracking from a captured 4-way handshake and traffic decryption.
 
 ```bash
 hashcat -m 22000 6101818c491b5f878f7053f4abfdddf5.hc22000 acme_codes.txt
@@ -30,3 +31,6 @@ tshark -r capture-4.pcap -Y "frame.number == 882" -O http,data-text-lines
 ```
 Isolates frame `882` and expands both the HTTP headers and the `text/plain` payload layer (`data-text-lines`).
 Displays the plaintext `POST` request body containing the `netsec{...}` flag.
+
+# TASK 2: Key reinstallation (`python` & `scapy`)
+KRACK key reinstallation and keystream reuse in CCMP.

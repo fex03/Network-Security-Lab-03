@@ -15,16 +15,18 @@ tshark -r capture-4.pcap -Y "eapol and wlan.addr == <MAC_AP>" -T fields -e frame
 Filters `capture-4.pcap` for EAPOL frames involving the target Access Point and extracts frame numbers, source/destination MACs, and key information flags.
 Reveals that `Acme617446` halted after Message 2 (rejected), whereas `Acme081731` completed all four handshake messages and confirmed station association.
 
+### Wireshark Decryption Setup
+In Wireshark, configure the decryption key via **Preferences → Protocols → IEEE 802.11 → Decryption keys** by adding a `wpa-pwd` entry set to `Acme081731:Acme-WiFi`.
+Enables automatic WPA2-CCMP decryption of the captured 802.11 traffic across Wireshark and `tshark`.
+
 ```bash
-tshark -r capture-4.pcap -o wlan.enable_decryption:TRUE -o 'uat:80211_keys:"wpa-pwd","Acme081731:Acme-WiFi"' -Y "http.request" -O http
+tshark -r capture-4.pcap -Y "http.request" -O http
 ```
-Decrypts the 802.11 traffic using the valid `Acme081731` passphrase and expands the HTTP layer for all client requests.
+Filters the decrypted capture for HTTP requests and expands the HTTP protocol layer in the output.
 Identifies frame `882` as a `POST` request sent to `http://intranet.acme.test/api/notes`.
 
 ```bash
-tshark -r capture-4.pcap -o wlan.enable_decryption:TRUE -o 'uat:80211_keys:"wpa-pwd","Acme081731:Acme-WiFi"' -Y "frame.number == 882" -O http,data-text-lines
+tshark -r capture-4.pcap -Y "frame.number == 882" -O http,data-text-lines
 ```
-Isolates decrypted frame `882` and expands both the HTTP headers and the `text/plain` payload layer (`data-text-lines`).
+Isolates frame `882` and expands both the HTTP headers and the `text/plain` payload layer (`data-text-lines`).
 Displays the plaintext `POST` request body containing the `netsec{...}` flag.
-
-: KRACK key reinstallation and keystream reuse in CCMP.

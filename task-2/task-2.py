@@ -1,3 +1,5 @@
+"""Key reinstallation Attack"""
+
 from collections import defaultdict
 from scapy.all import rdpcap
 from scapy.layers.dot11 import Dot11, Dot11CCMP

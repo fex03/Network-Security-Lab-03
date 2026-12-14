@@ -1,0 +1,57 @@
+hcxpcapngtool 8.1.0 reading from ffa32bd9301ce71ec5eda02617849184.cap...
+
+summary capture file
+--------------------
+file name................................: ffa32bd9301ce71ec5eda02617849184.cap
+version (pcap/cap).......................: 2.4 (very basic format without any additional information)
+timestamp minimum (timestamp)............: 24.11.2026 09:00:00 (1795510800)
+timestamp maximum (timestamp)............: 24.11.2026 09:01:59 (1795510919)
+duration (rounded).......................: 1m:59s
+used capture interfaces..................: 1
+link layer header type...................: DLT_IEEE802_11_RADIO (127)
+endianness (capture system)..............: little endian
+packets inside...........................: 2459
+ESSID (total unique).....................: 2
+BEACON (total)...........................: 2344
+BEACON on 2.4 GHz channel (from IE_TAG)..: 6 
+PROBEREQUEST (undirected)................: 4
+PROBERESPONSE (total)....................: 4
+DEAUTHENTICATION (total).................: 1
+AUTHENTICATION (total)...................: 8
+AUTHENTICATION (OPEN SYSTEM).............: 8
+ASSOCIATIONREQUEST (total)...............: 4
+WPA encrypted............................: 72
+EAPOL messages (total)...................: 18
+EAPOL RSN messages.......................: 18
+EAPOLTIME gap (measured maximum msec)....: 4
+EAPOL ANONCE error corrections (NC)......: not detected
+REPLAYCOUNT gap (measured maximum).......: 2
+EAPOL M1 authentication length (max).....: 95 (99)
+EAPOL M1 messages (total)................: 6
+EAPOL M2 authentication length (max).....: 117 (121)
+EAPOL M2 messages (total)................: 6
+EAPOL M3 authentication length (max).....: 151 (155)
+EAPOL M3 messages (total)................: 3
+EAPOL M4 authentication length (max).....: 95 (99)
+EAPOL M4 messages (total)................: 3
+EAPOL M4 messages (zeroed NONCE).........: 3
+EAPOL pairs (total)......................: 9
+EAPOL pairs (best).......................: 4
+EAPOL pairs written to 22000 hash file...: 4 (RC checked)
+EAPOL M12E2 (challenge - ANONCE from M1).: 1
+EAPOL M32E2 (authorized - ANONCE from M3): 3
+
+frequency statistics from radiotap header (frequency: received packets)
+-----------------------------------------------------------------------
+
+
+Information: limited dump file format detected!
+This file format is a very basic format to save captured network data.
+It is recommended to use PCAP Next Generation dump file format (or pcapng for short) instead. The PCAP Next Generation dump file format is an attempt to overcome the limitations of the currently widely used (but very limited) libpcap (cap, pcap) format.
+https://www.wireshark.org/docs/wsug_html_chunked/AppFiles.html#ChAppFilesCaptureFilesSection
+https://github.com/pcapng/pcapng
+
+
+session summary
+---------------
+processed cap files...................: 1

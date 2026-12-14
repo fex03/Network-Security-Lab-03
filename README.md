@@ -33,4 +33,4 @@ Isolates frame `882` and expands both the HTTP headers and the `text/plain` payl
 Displays the plaintext `POST` request body containing the `netsec{...}` flag.
 
 # TASK 2: Key reinstallation (`python`, `scapy`)
-KRACK key reinstallation and keystream reuse in CCMP.
+KRACK key reinstallation and keystream reuse in CCMP (task-2.py).
